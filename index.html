@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Login</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Sora:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <button class="round-button" id="theme-toggle" aria-label="Alternar tema">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <mask id="moon-mask">
+          <rect x="-4" y="-4" width="32" height="32" fill="#fff" />
+          <circle class="moon-bite" cx="30" cy="0" r="8" fill="#000" />
+        </mask>
+        <g mask="url(#moon-mask)"><circle class="sun-core" cx="12" cy="12" r="9" /></g>
+        <path
+          class="sun-rays"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"
+        />
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      class="round-button"
+      id="settings-button"
+      aria-expanded="false"
+      aria-controls="settings-menu"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="3" />
+        <circle cx="12" cy="12" r="7" />
+        <path
+          d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"
+        />
+      </svg>
+    </button>
+    <div id="settings-menu" role="group">
+      <button type="button" data-language="en" lang="en">English</button>
+      <button type="button" data-language="pt" lang="pt-BR">Português (BR)</button>
+      <button type="button" data-language="ru" lang="ru">Русский</button>
+      <button type="button" data-language="es" lang="es">Español</button>
+      <hr />
+      <button type="button" id="dark-toggle" role="switch" aria-checked="false">
+        <span class="i18n" data-t="darkTheme"></span>
+      </button>
+      <button type="button" id="motion-toggle" role="switch" aria-checked="false">
+        <span class="i18n" data-t="motion"></span>
+      </button>
+    </div>
+
+    <main class="login" id="login" hidden>
+      <section class="hero"><h2 id="headline" class="i18n"></h2></section>
+      <section class="panel">
+        <div class="card">
+          <h1 id="title" class="i18n">Bem-vindo de volta</h1>
+          <div class="tabs">
+            <span></span>
+            <button
+              type="button"
+              id="sign-in-tab"
+              aria-pressed="true"
+              class="i18n"
+              data-t="signIn"
+            ></button>
+            <button
+              type="button"
+              id="sign-up-tab"
+              aria-pressed="false"
+              class="i18n"
+              data-t="signUpTab"
+            ></button>
+          </div>
+          <form id="auth-form" novalidate>
+            <div class="collapse" inert>
+              <div>
+                <label
+                  ><span class="i18n" data-t="nameLabel"></span
+                  ><span class="field"><input id="name" autocomplete="name" maxlength="30" /></span
+                ></label>
+              </div>
+            </div>
+            <label
+              ><span class="i18n" data-t="emailLabel"></span
+              ><span class="field"
+                ><input
+                  id="email"
+                  type="email"
+                  autocomplete="email"
+                  autocapitalize="off"
+                  maxlength="300"
+                  spellcheck="false" /></span
+            ></label>
+            <label
+              ><span class="i18n" data-t="passwordLabel"></span
+              ><span class="field">
+                <input
+                  id="password"
+                  type="password"
+                  maxlength="80"
+                  autocomplete="current-password"
+                />
+                <button type="button" id="toggle-password" class="i18n">Mostrar</button>
+              </span></label
+            >
+            <small id="caps-warning" class="i18n" aria-live="polite"></small>
+            <div class="collapse" inert>
+              <div>
+                <div class="strength"><i></i><i></i><i></i><i></i></div>
+                <small id="strength-label" class="i18n">Use pelo menos 8 caracteres</small>
+                <label
+                  ><span class="i18n" data-t="confirmLabel"></span
+                  ><span class="field"
+                    ><input
+                      id="confirm-password"
+                      type="password"
+                      maxlength="80"
+                      autocomplete="new-password" /></span
+                ></label>
+              </div>
+            </div>
+            <p id="error" class="i18n" role="alert"></p>
+            <button id="submit" class="i18n">Entrar</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <div class="dashboard" id="dashboard" hidden>
+      <button
+        class="round-button"
+        id="menu-button"
+        aria-label="Abrir ou fechar menu"
+        aria-expanded="false"
+      >
+        <i></i>
+      </button>
+      <div id="overlay"></div>
+      <div class="skeleton" role="status" aria-label="Carregando">
+        <div class="grid" aria-hidden="true">
+          <i class="heading"></i>
+          <i></i><i></i><i></i> <i class="wide"></i><i class="tall"></i>
+          <i class="banner"></i>
+          <i></i><i></i><i></i>
+        </div>
+      </div>
+      <aside id="drawer" inert><button id="sign-out" class="i18n" data-t="signOut"></button></aside>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
