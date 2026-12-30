@@ -1,22 +1,11 @@
-# Login System
+A login and sign-up screen made with HTML, CSS and JavaScript, without any framework.
 
-A single-file login and sign-up interface built with plain HTML, CSS and JavaScript. No frameworks, no build step.
+You can create an account, sign in and reach a placeholder dashboard that is still "loading". The settings button changes the language (English, Portuguese, Russian or Spanish), switches the theme and reduces motion.
 
-## Features
+Running it
 
-- Sign in and account creation with form validation
-- Password strength meter, show/hide toggle and Caps Lock warning
-- Four languages: English (default), Portuguese (Brazil), Russian and Spanish
-- Light and dark themes
-- Settings menu (language, dark theme, reduce motion), before and after signing in
-- Rotating headlines on desktop
-- Loading skeleton and side menu after signing in
-- Responsive layout
+Keep index.html, style.css and script.js in the same folder and open index.html.
 
-## Running it
+About the login
 
-Open "login.html" in your browser.
-
-## Security notice
-
-This is a front-end demo. Accounts live only in your browser's `localStorage`, with passwords hashed using PBKDF2 where the Web Crypto API is available. Anyone can bypass the login through the developer tools, so do not use it to protect real data. A real product needs server-side authentication.
+It is only a front-end demo, so please don't use a real password. Accounts are saved in your browser's localStorage, and anyone with the developer tools open can get past the login screen. A real site would need to check passwords on a server.
